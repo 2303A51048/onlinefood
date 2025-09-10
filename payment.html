@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Payment - Online Food Order</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fff8f5;
+    margin: 0;
+    padding: 2rem;
+    color: #333;
+  }
+
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  }
+
+  h1 {
+    text-align: center;
+    color: #ff6f61;
+    margin-bottom: 1.5rem;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  label {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  input, select {
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .row {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .row > div {
+    flex: 1;
+  }
+
+  .order-summary {
+    background: #fff3f1;
+    border: 1px solid #ff6f61;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .order-summary h3 {
+    margin-top: 0;
+    color: #ff6f61;
+  }
+
+  .order-summary p {
+    margin: 0.3rem 0;
+  }
+
+  button {
+    background-color: #ff6f61;
+    color: white;
+    border: none;
+    padding: 1rem;
+    font-size: 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #e65a4f;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .row {
+      flex-direction: column;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Payment Details</h1>
+
+  <div class="order-summary" id="orderSummary">
+    <h3>Order Summary</h3>
+    <p>Items: 3</p>
+    <p>Total Amount: <strong>$37.48</strong></p>
+  </div>
+
+  <form id="paymentForm" onsubmit="return processPayment(event)">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" placeholder="John Doe" required />
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" placeholder="john@example.com" required />
+
+    <label for="address">Delivery Address</label>
+    <input type="text" id="address" placeholder="123 Food Street, City" required />
+
+    <div class="row">
+      <div>
+        <label for="cardNumber">Card Number</label>
+        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required pattern="\d{4} \d{4} \d{4} \d{4}" />
+      </div>
+      <div>
+        <label for="expiry">Expiry Date</label>
+        <input type="month" id="expiry" required />
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="cvv">CVV</label>
+        <input type="password" id="cvv" placeholder="123" maxlength="3" required pattern="\d{3}" />
+      </div>
+      <div>
+        <label for="paymentMethod">Payment Method</label>
+        <select id="paymentMethod" required>
+          <option value="" disabled selected>Select method</option>
+          <option value="credit">Credit Card</option>
+          <option value="debit">Debit Card</option>
+          <option value="paypal">PayPal</option>
+          <option value="cash">Cash on Delivery</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit">Pay Now</button>
+  </form>
+</div>
+
+<script>
+  function processPayment(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const cardNumber = document.getElementById('cardNumber').value.trim();
+    const expiry = document.getElementById('expiry').value;
+    const cvv = document.getElementById('cvv').value.trim();
+    const paymentMethod = document.getElementById('paymentMethod').value;
+
+    if (!name || !email || !address || !paymentMethod) {
+      alert('Please fill in all required fields.');
+      return false;
+    }
+
+    if (paymentMethod !== 'cash') {
+      // Basic validation for card inputs
+      const cardRegex = /^\d{4} \d{4} \d{4} \d{4}$/;
+      if (!cardRegex.test(cardNumber)) {
+        alert('Please enter a valid card number in format: 1234 5678 9012 3456');
+        return false;
+      }
+      if (!expiry) {
+        alert('Please select an expiry date.');
+        return false;
+      }
+      const cvvRegex = /^\d{3}$/;
+      if (!cvvRegex.test(cvv)) {
+        alert('Please enter a valid 3-digit CVV.');
+        return false;
+      }
+    }
+
+    alert('Payment successful! Thank you for your order.');
+    // Here you would send the data to backend/payment gateway
+    return true;
+  }
+</script>
+
+</body>
+</html>

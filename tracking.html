@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Order Tracking</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fff8f5;
+    margin: 0;
+    padding: 2rem;
+    color: #333;
+  }
+
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 2rem 3rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  }
+
+  h1 {
+    text-align: center;
+    color: #ff6f61;
+    margin-bottom: 1.5rem;
+  }
+
+  .order-info {
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+  }
+
+  .order-info p {
+    margin: 0.3rem 0;
+  }
+
+  .progress-container {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 2rem;
+  }
+
+  .progress-container::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 10%;
+    right: 10%;
+    height: 4px;
+    background: #ddd;
+    z-index: 0;
+    border-radius: 2px;
+  }
+
+  .step {
+    position: relative;
+    z-index: 1;
+    background: #ddd;
+    color: #666;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    user-select: none;
+    cursor: default;
+  }
+
+  .step.active {
+    background: #ff6f61;
+    color: white;
+  }
+
+  .step.completed {
+    background: #4caf50;
+    color: white;
+  }
+
+  .step-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: #666;
+  }
+
+  .step-labels div {
+    width: 40px;
+    text-align: center;
+  }
+
+  .tracking-details {
+    font-size: 1rem;
+    line-height: 1.4;
+    background: #fff3f1;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #ff6f61;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Track Your Order</h1>
+
+  <div class="order-info">
+    <p><strong>Order ID:</strong> #123456789</p>
+    <p><strong>Placed on:</strong> 2025-09-10 12:34 PM</p>
+    <p><strong>Estimated Delivery:</strong> 2025-09-10 1:15 PM</p>
+  </div>
+
+  <div class="progress-container" id="progressContainer">
+    <div class="step" data-step="1">1</div>
+    <div class="step" data-step="2">2</div>
+    <div class="step" data-step="3">3</div>
+    <div class="step" data-step="4">4</div>
+  </div>
+  <div class="step-labels">
+    <div>Ordered</div>
+    <div>Preparing</div>
+    <div>Out for Delivery</div>
+    <div>Delivered</div>
+  </div>
+
+  <div class="tracking-details" id="trackingDetails">
+    Your order has been placed and is waiting to be prepared.
+  </div>
+</div>
+
+<script>
+  // Current step in the process (1 to 4)
+  let currentStep = 2; // You can update this dynamically
+
+  const steps = document.querySelectorAll('.step');
+  const trackingDetails = document.getElementById('trackingDetails');
+
+  const stepMessages = {
+    1: "Your order has been placed and is waiting to be prepared.",
+    2: "Your food is being prepared by the restaurant.",
+    3: "Your order is out for delivery and will arrive soon.",
+    4: "Your order has been delivered. Enjoy your meal!"
+  };
+
+  function updateProgress(step) {
+    steps.forEach(s => {
+      const stepNum = parseInt(s.dataset.step);
+      s.classList.remove('active', 'completed');
+      if (stepNum < step) {
+        s.classList.add('completed');
+      } else if (stepNum === step) {
+        s.classList.add('active');
+      }
+    });
+    trackingDetails.textContent = stepMessages[step] || "";
+  }
+
+  updateProgress(currentStep);
+
+  // Optional: You can add logic here to update step dynamically,
+  // e.g., polling server or button to simulate next step.
+</script>
+
+</body>
+</html>
